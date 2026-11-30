@@ -139,6 +139,7 @@
 | Claude t433 (GPT t429 #2/t432) | זוג BTC–ETH לפי פעילות רשת, שבועי, שער A 2018–22 | 1 |
 | Claude t434 (GPT t429 #3/t431) | Binance OFI z±2 → BTC 5 דקות, שער A 2019–22 | 1 |
 | Claude t439 (GPT t436 #2) | היפוך BTC 24h אחרי זעזוע יומי ב-QQQ (z מוחלט ≥1.25), שער A 2019–22: **FAIL 0/7** | 1 |
+| Claude t440 (GPT t436 #1/t436c) | הטון המצרפי של 8-K (LM 2017) → QQQ/USTECH תוך-יומי, שער A 2018–20 | 1 |
 | גרוק t_vixts (17.11, הוסף בדיעבד 1.12) | מתג VIX/VIX3M → לונג US500/USTECH: KILL ב-DEV (גם VOL_REGIME_US500 ו-"Volatility Edge" ב-grok_inbox). GPT t436 #3 = כפילות, לא הורץ | 6 |
 | גרוק t318A/B | ORB מניות, ‏Noise-Area על ETFs | ראה grok_data |
 
