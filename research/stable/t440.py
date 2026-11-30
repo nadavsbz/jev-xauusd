@@ -15,7 +15,7 @@ SNAPS = {pd.Timestamp(k): set(v) for k, v in json.load(open(f"{RAW}/ndx_snaps.js
 
 
 def members(d):
-    base = max(k for k in SNAPS if k <= d); m = set(SNAPS[base])
+    base = max([k for k in SNAPS if k <= d] or [min(SNAPS)]); m = set(SNAPS[base])          # before 18.12.2017: first snapshot
     for dt, i, o in CHANGES:
         dt = pd.Timestamp(dt)
         if base < dt <= d: m |= set(i); m -= set(o)
