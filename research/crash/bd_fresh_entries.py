@@ -1,10 +1,10 @@
 """Fresh BD entries on RF accounts (no other BD position open in that account at entry), with fill time/price and outcome.
 ok = the entry itself was closed by the EA (magic 5555) within 15 minutes. Read-only on fleet snapshots.
-Usage: py -3.12 research/crash/bd_fresh_entries.py START_DATE OUT_CSV"""
+Usage: py -3.12 research/crash/bd_fresh_entries.py START_DATE OUT_CSV [ACCOUNTS, default 2,5,6]"""
 import sys, glob, numpy as np, pandas as pd
 START, OUT = pd.Timestamp(sys.argv[1]), sys.argv[2]
 rows = []
-for a in (2, 5, 6):
+for a in [int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else "2,5,6").split(",")]:
     d = sorted(glob.glob(f"data/raw/black_dragon_{a}/2026*T*Z"))[-1]
     D = pd.read_csv(f"{d}/deals.csv"); D = D[D.type.isin([0, 1])].copy(); D["t"] = pd.to_datetime(D.time_msc, unit="ms")
     ins = D[(D.entry == 0) & (D.magic == 5555)].sort_values("t"); outs = D[D.entry == 1]

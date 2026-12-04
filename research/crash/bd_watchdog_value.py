@@ -1,12 +1,14 @@
 """Value of a 'watchdog closer' on RF BD accounts: for every missed close (price allowed BD's own trailing exit, BD did not close),
 compare what actually happened to the whole chain (from that entry until the account is flat again) with closing the entry
 at the replayed trailing exit. Descriptive, no parameters chosen here (trailing 0.60/0.10 from docs/BD_CLONE.md). Read-only."""
-import pandas as pd, numpy as np, glob
-R = pd.read_csv("data/derived/bd_rf_missed_close.csv", parse_dates=["tin"])
-F = pd.read_csv("data/derived/bd_rf_fresh_entries_apr.csv", parse_dates=["tin"])
+import os, pandas as pd
+import numpy as np, glob
+B = os.environ.get("BD_BROKER", "rf")
+R = pd.read_csv(f"data/derived/bd_{B}_missed_close.csv", parse_dates=["tin"])
+F = pd.read_csv(f"data/derived/bd_{B}_fresh_entries_apr.csv", parse_dates=["tin"])
 M = R[~R.real_ok & R.sim_ok].merge(F[["acc", "tin", "vol"]], on=["acc", "tin"])
 out = []
-for a in (2, 5, 6):
+for a in ((1, 8) if B == "eg" else (2, 5, 6)):
     d = sorted(glob.glob(f"data/raw/black_dragon_{a}/2026*T*Z"))[-1]
     D = pd.read_csv(f"{d}/deals.csv"); D = D[D.type.isin([0, 1])].copy()
     D["t"] = pd.to_datetime(D.time_msc, unit="ms"); D["pl"] = (D.profit + D.swap + D.commission + D.fee) / 100
@@ -20,7 +22,7 @@ for a in (2, 5, 6):
         alt = 0.60 * r.vol * 100 / 100        # $0.60 per oz x lot x 100 oz, in cents -> /100 = dollars (cent account)
         out.append(dict(acc=a, tin=r.tin, chain_pl=chain, alt_pl=alt, chain_hours=(end - r.tin).total_seconds() / 3600))
 X = pd.DataFrame(out); X["gain"] = X.alt_pl - X.chain_pl
-X.to_csv("data/derived/bd_rf_watchdog_value.csv", index=False)
+X.to_csv(f"data/derived/bd_{B}_watchdog_value.csv", index=False)
 print(f"missed closes {len(X)}; actual chain P&L sum {X.chain_pl.sum():+.0f}$ vs close-at-trailing {X.alt_pl.sum():+.0f}$ -> watchdog delta {X.gain.sum():+.0f}$")
 print("delta by account:", X.groupby("acc").gain.sum().round(0).to_dict())
 print("chains that lost >50$:", (X.chain_pl < -50).sum(), " their sum", X.chain_pl[X.chain_pl < -50].sum().round(0))

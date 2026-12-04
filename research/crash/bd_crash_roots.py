@@ -1,8 +1,10 @@
 """For each RF crash grid (BD2/5/6), find the fresh entry that started the unbroken chain of open BD positions,
 and check in the trailing replay (bd_rf_missed_close.csv) whether price had allowed that entry to close. Read-only."""
-import pandas as pd, glob, sys
-R = pd.read_csv("data/derived/bd_rf_missed_close.csv", parse_dates=["slot", "tin"])
-cases = [(6, "2026-06-18"), (6, "2026-06-24"), (5, "2026-07-30"), (6, "2026-07-30"), (5, "2026-08-11"), (2, "2026-08-27"), (5, "2026-08-27"), (5, "2026-09-14"), (5, "2026-09-16"), (5, "2026-12-04")]
+import os, pandas as pd
+import glob, sys
+B = os.environ.get("BD_BROKER", "rf")
+R = pd.read_csv(f"data/derived/bd_{B}_missed_close.csv", parse_dates=["slot", "tin"])
+cases = [(1, "2026-06-05"), (8, "2026-06-05"), (1, "2026-07-01"), (8, "2026-07-01"), (1, "2026-07-30"), (8, "2026-07-30"), (1, "2026-08-10"), (8, "2026-08-10"), (1, "2026-08-11"), (1, "2026-08-27"), (1, "2026-10-12"), (1, "2026-12-04"), (8, "2026-12-04")] if B == "eg" else [(6, "2026-06-18"), (6, "2026-06-24"), (5, "2026-07-30"), (6, "2026-07-30"), (5, "2026-08-11"), (2, "2026-08-27"), (5, "2026-08-27"), (5, "2026-09-14"), (5, "2026-09-16"), (5, "2026-12-04")]
 for a, day in cases:
     d = sorted(glob.glob(f"data/raw/black_dragon_{a}/2026*T*Z"))[-1]
     D = pd.read_csv(f"{d}/deals.csv"); D = D[D.type.isin([0, 1])]
