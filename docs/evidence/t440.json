@@ -1,0 +1,66 @@
+{
+ "filings_total": 3194,
+ "status": {
+  "OK": 1716,
+  "PARSE-FAIL": 823,
+  "INSUFFICIENT-TEXT": 655
+ },
+ "cov": {
+  "a1": 0.7205,
+  "a2": 0.9997,
+  "a3": 1.0,
+  "a5": 0.9973
+ },
+ "n": 500,
+ "n_by_year": {
+  "2018": 166,
+  "2019": 158,
+  "2020": 176
+ },
+ "side_share": {
+  "-1": 0.504,
+  "1": 0.496
+ },
+ "gross_mean_bp": 0.99,
+ "net_mean_bp": -3.01,
+ "t": -0.59,
+ "net_by_year_pct": {
+  "2018": 13.7,
+  "2019": -6.9,
+  "2020": -21.9
+ },
+ "ann_net_pct": -5.0,
+ "mdd_pct": 37.5,
+ "side_net_bp": {
+  "-1": -2370.0,
+  "1": 865.0
+ },
+ "top10_share": 7.529,
+ "topco_share": 1.747,
+ "i202_share": -3.792,
+ "gross_mean_0950_bp": -0.41,
+ "H_corr": "UNKNOWN",
+ "gate": {
+  "A1_parse>=95%": false,
+  "A2_accept>=95%": true,
+  "A3_cik>=95%": true,
+  "A5_qqq>=98%": true,
+  "B1_50/yr": true,
+  "B2_n>=180": true,
+  "B3_sides>=25%": true,
+  "C1_gross>=8bp": false,
+  "C2_net>0": false,
+  "C3_t>=2": false,
+  "C4_years>=2/3": false,
+  "C5_no_year<-5%": false,
+  "C6_ann>=8%": false,
+  "C7_mdd<=15%": false,
+  "D_both_sides": false,
+  "E1_top10<=40%": false,
+  "E2_topco<=25%": false,
+  "E3_202<=70%": true,
+  "F_stress>0": false,
+  "G_decay>=50%": false
+ },
+ "PASS_A": false
+}
