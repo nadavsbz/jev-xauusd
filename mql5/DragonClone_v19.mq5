@@ -156,6 +156,7 @@ input bool   LogEvents = false;        // v19: write MQL5/Files/<LogPrefix>_even
 input string LogPrefix = "DragonClone_v19";
 input int    TestFailPct = 0;           // v19 tester only: this % of close/modify attempts fail on purpose (fault injection; ignored outside the tester)
 input int    TestFailSeed = 7;
+input int    TestRestartMin = 0;        // v19 tester only: every this many minutes forget the trailing state and rebuild it from the server stops, as after an EA restart (0 = off)
 input bool   KeepTrailOnFail = true;   // v19: false = the v18 behaviour (trailing state reset even when a close failed), for the equivalence proof only
 
 CTrade trade;
@@ -344,6 +345,16 @@ void RestoreTrail()   // after a restart: a side whose positions carry a stop wa
       chStart[side] = b.oldestT;
       Ev("RESTORE", side, StringFormat("stop %.2f avg %.2f hiWater %.2f orders %d", best, avg, hiWater[side], b.n));
      }
+  }
+void SimRestart()   // tester only: what OnInit leaves after a reload, then the restore
+  {
+   static datetime next = 0;
+   if(TestRestartMin <= 0 || !MQLInfoInteger(MQL_TESTER)) return;
+   if(next == 0) next = TimeCurrent() + TestRestartMin * 60;
+   if(TimeCurrent() < next) return;
+   next = TimeCurrent() + TestRestartMin * 60;
+   trailOn[0] = trailOn[1] = false; hiWater[0] = hiWater[1] = 0; trailAvg[0] = trailAvg[1] = 0;
+   RestoreTrail();
   }
 void ChainTrack(int side, Bsk &b)   // called every tick for each side
   {
@@ -699,6 +710,7 @@ void OnTick()
       if(m1 != lastM1) { lastM1 = m1; if(CrashNow()) crashUntil = now + G_CrashPauseMin * 60; }
      }
    bool crash = G_Crash && now < crashUntil;
+   SimRestart();   // v19 tester only
    if(NewsCloseAll && NewsFile != "" && InNewsPause()) { CloseSide(0, "news"); CloseSide(1, "news"); return; }   // v18
 
    for(int side = 0; side < 2; side++)
