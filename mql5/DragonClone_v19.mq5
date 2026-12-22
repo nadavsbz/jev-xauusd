@@ -154,6 +154,7 @@ input bool   AllowLive = false;        // v19: false = refuse to run on a real a
 input int    ExecRetries = 3;          // v19: attempts per close/modify before giving up until the next tick
 input bool   LogEvents = false;        // v19: write MQL5/Files/<LogPrefix>_events.csv and <LogPrefix>_chains.csv
 input string LogPrefix = "DragonClone_v19";
+input bool   KeepTrailOnFail = true;   // v19: false = the v18 behaviour (trailing state reset even when a close failed), for the equivalence proof only
 
 CTrade trade;
 int hEma, hEmaD, hSto = INVALID_HANDLE, hWat = INVALID_HANDLE;
@@ -264,6 +265,13 @@ void Ev(string kind, int side, string detail)
                    (int)SymbolInfoInteger(_Symbol, SYMBOL_SPREAD), detail));
    FileFlush(evH);
   }
+datetime mktClosedLog = 0;
+bool MarketClosed(uint rc, int side, string what)   // 10018: no point retrying on this tick; log at most once a minute
+  {
+   if(rc != TRADE_RETCODE_MARKET_CLOSED) return false;
+   if(TimeCurrent() - mktClosedLog >= 60) { mktClosedLog = TimeCurrent(); Ev("MARKET_CLOSED", side, what); }
+   return true;
+  }
 bool CloseChecked(ulong t, string why, int side)
   {
    for(int k = 1; k <= MathMax(1, ExecRetries); k++)
@@ -272,6 +280,7 @@ bool CloseChecked(ulong t, string why, int side)
       bool ok = trade.PositionClose(t);
       uint rc = trade.ResultRetcode();
       if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL) && !PositionSelectByTicket(t)) return true;
+      if(MarketClosed(rc, side, "close " + why)) return false;
       if(side >= 0) chFails[side]++;
       Ev("CLOSE_FAIL", side, StringFormat("%s try %d retcode %u %s", why, k, rc, trade.ResultRetcodeDescription()));
      }
@@ -285,6 +294,7 @@ bool ModifyChecked(ulong t, double sl, double tp, int side)
       bool ok = trade.PositionModify(t, sl, tp);
       uint rc = trade.ResultRetcode();
       if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_NO_CHANGES)) return true;
+      if(MarketClosed(rc, side, "modify")) return false;
       if(side >= 0) chFails[side]++;
       Ev("MODIFY_FAIL", side, StringFormat("sl %.2f try %d retcode %u %s", sl, k, rc, trade.ResultRetcodeDescription()));
      }
@@ -400,7 +410,7 @@ void CloseSide(int side, string why = "close")
    for(int i = 0; i < n; i++) CloseChecked(tk[i], why, side);
    int left = SideCount(side);
    Ev("CLOSE_SIDE", side, StringFormat("%s orders %d left %d", why, n, left));
-   if(left > 0) return;   // v19: keep the trailing state while anything of the side is still open; the next tick tries again
+   if(left > 0 && KeepTrailOnFail) return;   // v19: keep the trailing state while anything of the side is still open; the next tick tries again
    trailOn[side] = false; hiWater[side] = 0;
    V4Reset(side); V5Reset(side);   // Codex PR 39, P1
   }
