@@ -154,6 +154,8 @@ input bool   AllowLive = false;        // v19: false = refuse to run on a real a
 input int    ExecRetries = 3;          // v19: attempts per close/modify before giving up until the next tick
 input bool   LogEvents = false;        // v19: write MQL5/Files/<LogPrefix>_events.csv and <LogPrefix>_chains.csv
 input string LogPrefix = "DragonClone_v19";
+input int    TestFailPct = 0;           // v19 tester only: this % of close/modify attempts fail on purpose (fault injection; ignored outside the tester)
+input int    TestFailSeed = 7;
 input bool   KeepTrailOnFail = true;   // v19: false = the v18 behaviour (trailing state reset even when a close failed), for the equivalence proof only
 
 CTrade trade;
@@ -189,6 +191,7 @@ int OnInit()
    trade.SetExpertMagicNumber(Magic);
    trailOn[0] = trailOn[1] = false; hiWater[0] = hiWater[1] = 0;
    if(NewsFile != "" && LoadNews() <= 0) { Print("v7: NewsFile set but no events loaded"); return INIT_PARAMETERS_INCORRECT; }
+   if(TestFailPct > 0) MathSrand(TestFailSeed);
    RestoreTrail();
    return INIT_SUCCEEDED;
   }
@@ -265,6 +268,11 @@ void Ev(string kind, int side, string detail)
                    (int)SymbolInfoInteger(_Symbol, SYMBOL_SPREAD), detail));
    FileFlush(evH);
   }
+bool Inject()   // fault injection, tester only
+  {
+   if(TestFailPct <= 0 || !MQLInfoInteger(MQL_TESTER)) return false;
+   return MathRand() % 100 < TestFailPct;
+  }
 datetime mktClosedLog = 0;
 bool MarketClosed(uint rc, int side, string what)   // 10018: no point retrying on this tick; log at most once a minute
   {
@@ -277,6 +285,7 @@ bool CloseChecked(ulong t, string why, int side)
    for(int k = 1; k <= MathMax(1, ExecRetries); k++)
      {
       if(!PositionSelectByTicket(t)) return true;   // already gone (stop hit at the server or closed elsewhere)
+      if(Inject()) { if(side >= 0) chFails[side]++; Ev("CLOSE_FAIL", side, StringFormat("%s try %d injected", why, k)); continue; }
       bool ok = trade.PositionClose(t);
       uint rc = trade.ResultRetcode();
       if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL) && !PositionSelectByTicket(t)) return true;
@@ -291,6 +300,7 @@ bool ModifyChecked(ulong t, double sl, double tp, int side)
    for(int k = 1; k <= MathMax(1, ExecRetries); k++)
      {
       if(!PositionSelectByTicket(t)) return true;
+      if(Inject()) { if(side >= 0) chFails[side]++; Ev("MODIFY_FAIL", side, StringFormat("sl %.2f try %d injected", sl, k)); continue; }
       bool ok = trade.PositionModify(t, sl, tp);
       uint rc = trade.ResultRetcode();
       if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_NO_CHANGES)) return true;
