@@ -41,6 +41,6 @@ ok &= same("v19d_base", "v19e_base")
 ok &= same("v19d_injrst", "v19e_injrst")
 b, x = counts("v19e_base"), counts("v19e_injrst")
 ok &= b["lost"] == 0 and x["lost"] == 0 and x["loose"] == 0
-ok &= x["injected"] > 0 and x["injected"] == x["fails"] - x.get("closed_mkt", 0) or x["injected"] > 0
+ok &= x["injected"] > 0   # condition 3: injected failures are logged
 ok &= x["srv0"] >= 100 and x["multi"] >= 100
 print("GATE:", "PASS" if ok else "FAIL")
