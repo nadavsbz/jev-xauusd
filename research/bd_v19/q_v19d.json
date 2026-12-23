@@ -5,7 +5,7 @@
   "period": "M15",
   "deposit": 120000,
   "leverage": 1000,
-  "base_set": "dcv19_2d.set",
+  "base_set": "dcv19d_2d.set",
   "from": "2026.04.15",
   "to": "2026.12.19",
   "overrides": {
@@ -28,7 +28,7 @@
   "period": "M15",
   "deposit": 120000,
   "leverage": 1000,
-  "base_set": "dcv19_2d.set",
+  "base_set": "dcv19d_2d.set",
   "from": "2026.04.15",
   "to": "2026.12.19",
   "overrides": {
@@ -53,7 +53,7 @@
   "period": "M15",
   "deposit": 120000,
   "leverage": 1000,
-  "base_set": "dcv19_2d.set",
+  "base_set": "dcv19d_2d.set",
   "from": "2026.04.15",
   "to": "2026.12.19",
   "overrides": {
@@ -78,7 +78,7 @@
   "period": "M15",
   "deposit": 120000,
   "leverage": 1000,
-  "base_set": "dcv19_2d.set",
+  "base_set": "dcv19d_2d.set",
   "from": "2026.04.15",
   "to": "2026.12.19",
   "overrides": {
