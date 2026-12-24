@@ -18,7 +18,7 @@ input long   BD_Magic = 5555;          // magic of the BD positions to watch
 input double P_At = 10;                // partial cut at this basket loss, % of balance (0 = off)
 input double P_Frac = 0.3;             // share of the side's volume to close (oldest first)
 input double G_StopPctEquity = 20;     // backstop: close the side at this loss, % of equity (0 = off)
-input bool   DryRun = false;           // true = only log what it would close
+input bool   DryRun = true;            // true = only log what it would close (default true since 22.12.2026, Issue #45: never closes by accident when loaded)
 input int    TimerMs = 250;            // check interval (also checked on every tick)
 
 CTrade trade;

@@ -1,0 +1,34 @@
+{
+ "n": 201,
+ "n_by_year": {
+  "2019": 37,
+  "2020": 56,
+  "2021": 53,
+  "2022": 55
+ },
+ "gross_mean_bp": -4.24,
+ "net_mean_bp": -10.24,
+ "t": -0.35,
+ "net_by_year_pct": {
+  "2019": 25.4,
+  "2020": -58.8,
+  "2021": 9.5,
+  "2022": 3.3
+ },
+ "side_net_bp": {
+  "-1": -114.0,
+  "1": -1944.0
+ },
+ "top10_share": null,
+ "gross_mean_18et_bp": -13.92,
+ "gate": {
+  "1_n>=40/yr": false,
+  "2_net>0_t>=2": false,
+  "3_years>=3/4_none<-8%": false,
+  "4_top10<=40%": false,
+  "5_stress>0": false,
+  "6_decay>=half": false,
+  "7_both_sides": false
+ },
+ "PASS_A": false
+}
