@@ -5,7 +5,7 @@ Tester: CryptoTrend_C1, c1_ecn_x15.set (the demo's set), real ticks, 1.11.2026 -
 Window result = equity(T1) - equity(T0) on both sides.
 Usage: py -3.12 research/stable/c1_demo_week.py 2026.12.23 2026.12.30"""
 import json, os, subprocess, sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import pandas as pd, MetaTrader5 as mt5
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -29,7 +29,9 @@ try:
     px = {}
     for t in T:
         for s in syms:
-            r = mt5.copy_rates_range(s, mt5.TIMEFRAME_M1, t - timedelta(hours=6), t - timedelta(seconds=1))
+            # server-time values passed as tz-aware UTC: a naive datetime is converted from local time (+2h in Israel)
+            u = t.replace(tzinfo=timezone.utc)
+            r = mt5.copy_rates_range(s, mt5.TIMEFRAME_M1, u - timedelta(hours=6), u - timedelta(seconds=1))
             if r is None or len(r) == 0:
                 sys.exit(f"no M1 price for {s} before {t}")
             px[(s, t)] = float(r[-1]["close"])
