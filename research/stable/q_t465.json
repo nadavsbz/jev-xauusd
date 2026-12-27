@@ -1,0 +1,205 @@
+[
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_n_av060",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.06",
+   "DelayBars": "0",
+   "LongShare": "0.5"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_n_av090",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.09",
+   "DelayBars": "0",
+   "LongShare": "0.5"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_n_rb020",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.20",
+   "AssetVol": "0.075",
+   "DelayBars": "0",
+   "LongShare": "0.5"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_n_rb040",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.40",
+   "AssetVol": "0.075",
+   "DelayBars": "0",
+   "LongShare": "0.5"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_n_h1200",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.075",
+   "DelayBars": "0",
+   "LongShare": "0.5",
+   "History": "1200"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_n_h2000",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.075",
+   "DelayBars": "0",
+   "LongShare": "0.5",
+   "History": "2000"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_e_ms3000",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.075",
+   "DelayBars": "0",
+   "LongShare": "0.5"
+  },
+  "delay": 3000
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_e_bar1",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.075",
+   "DelayBars": "1",
+   "LongShare": "0.5"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.04.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_s_2004",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.075",
+   "DelayBars": "0",
+   "LongShare": "0.5"
+  }
+ },
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "c1.set",
+  "from": "2020.10.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "t465_s_2010",
+  "model": 4,
+  "overrides": {
+   "Symbols": "BTCUSD,ETHUSD",
+   "RebalPct": "0.30",
+   "AssetVol": "0.075",
+   "DelayBars": "0",
+   "LongShare": "0.5"
+  }
+ }
+]
