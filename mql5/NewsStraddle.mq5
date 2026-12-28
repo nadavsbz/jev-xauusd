@@ -178,6 +178,26 @@ void Manage(int n)
                      slots[n].dir * (slots[n].fill - slots[n].trig) / pip);
          break;
       }
+      // filled and already closed (SL/TP) between two calls: find it in the history by the order ticket (Codex #46)
+      for(int j = 0; j < 2 && !slots[n].filled; j++)
+      {
+         ulong tk = j == 0 ? slots[n].bt : slots[n].st;
+         if(tk == 0 || !HistorySelectByPosition(tk)) continue;
+         for(int i = 0; i < HistoryDealsTotal(); i++)
+         {
+            ulong d = HistoryDealGetTicket(i);
+            if(HistoryDealGetInteger(d, DEAL_ENTRY) != DEAL_ENTRY_IN) continue;
+            slots[n].filled = true; slots[n].pos = tk; slots[n].dir = j == 0 ? 1 : -1;
+            slots[n].trig = slots[n].dir > 0 ? slots[n].bstop : slots[n].sstop;
+            slots[n].fill = HistoryDealGetDouble(d, DEAL_PRICE);
+            slots[n].fillMsc = HistoryDealGetInteger(d, DEAL_TIME_MSC);
+            slots[n].peak = slots[n].fill; slots[n].spreadAtFill = -1;   // unknown: the fill was not seen live
+            ulong other = j == 0 ? slots[n].st : slots[n].bt;
+            if(OrderAlive(other)) tr.OrderDelete(other);
+            PrintFormat("%s filled and closed between ticks (%s at %.5f)", s, slots[n].dir > 0 ? "BUY" : "SELL", slots[n].fill);
+            break;
+         }
+      }
       if(!slots[n].filled && now >= slots[n].T + CancelSec)
       {
          if(OrderAlive(slots[n].bt)) tr.OrderDelete(slots[n].bt);
@@ -193,7 +213,12 @@ void Manage(int n)
    }
    if(now >= slots[n].T + CloseSec)
    {
-      tr.PositionClose(slots[n].pos);
+      // mark done only when the position is really gone; a rejected or partial close is retried next tick (Codex #46)
+      if(PositionSelectByTicket(slots[n].pos))
+      {
+         if(!tr.PositionClose(slots[n].pos)) PrintFormat("%s time close failed %d %s, retrying", s, tr.ResultRetcode(), tr.ResultRetcodeDescription());
+         if(PositionSelectByTicket(slots[n].pos)) return;
+      }
       double px; long msc; double pr; ClosedInfo(slots[n].pos, px, msc, pr);
       slots[n].done = true; Log(slots[n], "time", px, msc, pr); return;
    }

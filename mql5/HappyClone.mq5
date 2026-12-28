@@ -39,6 +39,7 @@ input int    MaxHoldMin = 0;      // close a position after this many minutes (0
 
 CTrade tr;
 datetime lastBar = 0, placedFor = 0;
+bool pendLive = false;   // straddle pendings of placedFor still working (Codex #46: cancel them when the window ends)
 long nw[]; int nwN = 0, nwI = 0;
 
 int LoadNews()
@@ -52,6 +53,7 @@ int LoadNews()
 void NewsTick()
 {
    datetime now = TimeCurrent();
+   if(pendLive && now >= placedFor + NewsAfter * 60) { DeletePendings(); pendLive = false; }
    while(nwI < nwN && nw[nwI] + NewsAfter * 60 < now) nwI++;
    if(nwI >= nwN) return;
    datetime ev = (datetime)nw[nwI];
@@ -64,6 +66,7 @@ void NewsTick()
       double bp = NormalizeDouble(ask + Distance * _Point, _Digits), sp = NormalizeDouble(bid - Distance * _Point, _Digits);
       tr.BuyStop(v, bp, _Symbol, NormalizeDouble(bp - SL * _Point, _Digits), TP > 0 ? NormalizeDouble(bp + TP * _Point, _Digits) : 0);
       tr.SellStop(v, sp, _Symbol, NormalizeDouble(sp + SL * _Point, _Digits), TP > 0 ? NormalizeDouble(sp - TP * _Point, _Digits) : 0);
+      pendLive = true;
    }
 }
 
