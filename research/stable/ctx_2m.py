@@ -28,3 +28,10 @@ for name, b in (("C1", C), ("I2", I), ("C1+I2", C + I - DEP)):
     if name == "C1+I2":
         print(f"  demo {DEMO:+.1%} is at percentile {(w < DEMO).mean():.0%} of {len(w)} windows")
         print("  by year: " + ", ".join(f"{y} {v:+.1%}" for y, v in yr.items()))
+
+# Muse task 1 (28.12): max drawdown inside each 58-day window (daily closed balance), combined C1+I2
+b = C + I - DEP
+wdd = pd.Series([(1 - b.iloc[i:i + DAYS + 1] / b.iloc[i:i + DAYS + 1].cummax()).max() for i in range(len(b) - DAYS)])
+print(f"C1+I2 max DD inside a {DAYS}-day window: median {wdd.median():.1%}, p90 {wdd.quantile(.9):.1%}, max {wdd.max():.1%}")
+print("note: overlapping windows are not independent (2,134 windows ~ 37 independent 58-day blocks); 2020-2025 was seen when the"
+      " candidates were chosen -> context for the demo's result, not independent evidence and not a basis for leverage")
