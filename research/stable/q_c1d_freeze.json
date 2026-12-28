@@ -1,0 +1,16 @@
+[
+ {
+  "name": "Robo ECN demo",
+  "symbol": "BTCUSD",
+  "period": "H1",
+  "deposit": 120000,
+  "leverage": 100,
+  "base_set": "C1_cap05.set",
+  "from": "2020.01.01",
+  "to": "2025.12.31",
+  "expert": "Jev\\CryptoTrend_C1d.ex5",
+  "report": "c1d_freeze_2020_2025",
+  "model": 1,
+  "overrides": {}
+ }
+]
