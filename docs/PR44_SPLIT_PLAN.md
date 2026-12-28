@@ -52,3 +52,41 @@
 1. לאשר את הפיצול לשלושה, או להעדיף מיזוג אחד.
 2. ריפו ציבורי או פרטי. הסריקה לא מצאה חשיפה של חשבונות שלנו, אבל יש בו נתונים של צד שלישי ותיעוד מלא של הצי.
 3. היסטוריות של אותות צד שלישי: להשאיר בענף בלבד, או למחוק מהריפו.
+
+## נספח (28.12): רשימת ההחרגה לאפשרות א (ממתין להחלטה של נדב, לא בוצע)
+אלה 27 קבצי נתונים ומסמכים שמכילים נתונים של החשבונות החיים: יתרות, הפקדות ומשיכות, רווח והפסד יומי, וירידות. לפי אפשרות א הם נשארים רק בענף ולא נכנסים ל-main.
+
+קבצים שהוחרגו מהרשימה:
+- דוחות טסטר (`*_live*.json` עם `report_file`). שם הקובץ מטעה, אבל אלה ריצות טסטר.
+- קוד, כלומר קובצי `.py`.
+
+- `docs/BD1_CRASH_CAUSE.md`
+- `docs/BD1_GUARD_ANALYSIS.md`
+- `docs/BD1_GUARD_FORWARD.md`
+- `docs/FLEET_LOTGUARD_PLAN.md`
+- `docs/FLEET_STATUS.md`
+- `docs/evidence/bd1_crash_days_who_closed.csv`
+- `docs/evidence/bd1_lotguard.json`
+- `docs/evidence/bd1_lotguard_ext.json`
+- `docs/evidence/bd1_rescue.json`
+- `docs/evidence/bd1_stepguard.json`
+- `docs/evidence/bd_cal_nov25_account.json`
+- `docs/evidence/btc_bot_account_daily.json`
+- `docs/evidence/bull_eglobal_vs_bd1_crash_days.json`
+- `docs/evidence/bull_robo_vs_bd1_crash_days.json`
+- `docs/evidence/clone_vs_live_v2.json`
+- `docs/evidence/fleet_guard_replay.json`
+- `docs/evidence/fleet_h4_gate.json`
+- `docs/evidence/fleet_lotguard.json`
+- `docs/evidence/fleet_lotguard_weekly.json`
+- `docs/evidence/fleet_mix.json`
+- `docs/evidence/fleet_real_dd.json`
+- `docs/evidence/fleet_sentinel.json`
+- `docs/evidence/fleet_sentinel_sens.json`
+- `docs/evidence/fleet_status.json`
+- `research/bd1/cmp_live_months.json`
+- `research/bd1/lot_schedule_live.json`
+- `research/mgmt/acc1_schedule.json`
+
+- **מגבלה:** מסמכי מחקר כמו `research_t466.md` ו-`research_t468.md` מציינים אחוזים יומיים לכל חשבון, אבל לא יתרות. הם לא ברשימה. אם נדב רוצה גם אותם בחוץ, צריך עוד סבב.
+- **שינוי נוסף לפי אפשרות א:** להחליף את הדוא"ל הפרטי ב-`docs/HANDOFF.md` (שורה 31) ובהוראות ה-commit בכתובת noreply של GitHub.
