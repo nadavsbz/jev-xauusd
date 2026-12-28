@@ -42,6 +42,7 @@ struct Slot
    double   trig, fill, peak, slnow, spreadAtFill;
    long     fillMsc, placeMsc;
    bool     placed, filled, armed, done;
+   bool     otherDone;       // opposite side of a filled straddle settled (deleted, or its fill closed and logged)
 };
 
 CTrade tr;
@@ -150,6 +151,47 @@ void ClosedInfo(ulong posId, double &px, long &msc, double &profit)
    }
 }
 
+bool EverFilled(ulong tk) { return tk > 0 && HistorySelectByPosition(tk) && HistoryDealsTotal() > 0; }
+
+// entry price / time of a position from its deals
+void EntryInfo(ulong posId, double &px, long &msc)
+{
+   px = 0; msc = 0;
+   if(!HistorySelectByPosition(posId)) return;
+   for(int i = 0; i < HistoryDealsTotal(); i++)
+   {
+      ulong d = HistoryDealGetTicket(i);
+      if(HistoryDealGetInteger(d, DEAL_ENTRY) == DEAL_ENTRY_IN) { px = HistoryDealGetDouble(d, DEAL_PRICE); msc = HistoryDealGetInteger(d, DEAL_TIME_MSC); return; }
+   }
+}
+
+// opposite side of a filled straddle (Codex #46, re-review): delete it while pending; if it filled too (both stops crossed
+// between two calls, or a delete was rejected) close that position and log it as its own CSV row.
+// Returns true only when nothing of the opposite side is left.
+bool SettleOther(int n)
+{
+   if(slots[n].otherDone) return true;
+   ulong other = slots[n].dir > 0 ? slots[n].st : slots[n].bt;
+   if(other == 0) { slots[n].otherDone = true; return true; }
+   if(OrderAlive(other)) { tr.OrderDelete(other); if(OrderAlive(other)) return false; }
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong p = PositionGetTicket(i);
+      if(p == 0 || (ulong)PositionGetInteger(POSITION_IDENTIFIER) != other) continue;
+      if(!tr.PositionClose(p)) PrintFormat("%s double fill: close failed %d %s, retrying", slots[n].sym, tr.ResultRetcode(), tr.ResultRetcodeDescription());
+      return false;                                   // confirm on the next call that it is gone
+   }
+   if(EverFilled(other))
+   {
+      Slot z = slots[n]; z.dir = -slots[n].dir; z.pos = other; z.trig = z.dir > 0 ? z.bstop : z.sstop;
+      EntryInfo(other, z.fill, z.fillMsc); z.spreadAtFill = -1;
+      double px; long msc; double pr; ClosedInfo(other, px, msc, pr);
+      Log(z, "double_fill_other", px, msc, pr);
+      PrintFormat("%s double fill: the opposite side was filled too; closed and logged", slots[n].sym);
+   }
+   slots[n].otherDone = true; return true;
+}
+
 void Manage(int n)
 {
    if(slots[n].done || !slots[n].placed) return;
@@ -202,14 +244,19 @@ void Manage(int n)
       {
          if(OrderAlive(slots[n].bt)) tr.OrderDelete(slots[n].bt);
          if(OrderAlive(slots[n].st)) tr.OrderDelete(slots[n].st);
+         // done only when both orders are really gone and neither filled meanwhile (Codex #46, re-review);
+         // otherwise retry the delete next call, and a late fill is picked up by the scans above
+         if(OrderAlive(slots[n].bt) || OrderAlive(slots[n].st) || EverFilled(slots[n].bt) || EverFilled(slots[n].st)) return;
          slots[n].done = true; Log(slots[n], "nofill", 0, 0, 0);
       }
       return;
    }
+   bool otherClear = SettleOther(n);
    if(!PositionSelectByTicket(slots[n].pos))
    {
+      if(!otherClear) return;
       double px; long msc; double pr; ClosedInfo(slots[n].pos, px, msc, pr);
-      slots[n].done = true; Log(slots[n], "closed_sl_tp", px, msc, pr); return;
+      slots[n].done = true; Log(slots[n], now >= slots[n].T + CloseSec ? "time" : "closed_sl_tp", px, msc, pr); return;
    }
    if(now >= slots[n].T + CloseSec)
    {
@@ -219,6 +266,7 @@ void Manage(int n)
          if(!tr.PositionClose(slots[n].pos)) PrintFormat("%s time close failed %d %s, retrying", s, tr.ResultRetcode(), tr.ResultRetcodeDescription());
          if(PositionSelectByTicket(slots[n].pos)) return;
       }
+      if(!otherClear) return;
       double px; long msc; double pr; ClosedInfo(slots[n].pos, px, msc, pr);
       slots[n].done = true; Log(slots[n], "time", px, msc, pr); return;
    }
