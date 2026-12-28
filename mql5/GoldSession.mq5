@@ -33,7 +33,12 @@ void OnTick()
    bool inside = m >= StartHour * 60 + DelayMin && t.hour < EndHour;
    if(HasPos())
    {
-      if(!inside) tr.PositionClose(_Symbol);
+      if(!inside)   // close by ticket, only our own Magic (Codex #46: PositionClose(_Symbol) may hit another EA's position)
+         for(int i = PositionsTotal() - 1; i >= 0; i--)
+         {
+            ulong p = PositionGetTicket(i);
+            if(p > 0 && PositionGetInteger(POSITION_MAGIC) == Magic && PositionGetString(POSITION_SYMBOL) == _Symbol) tr.PositionClose(p);
+         }
       return;
    }
    if(inside && t.day_of_year != lastDay)
