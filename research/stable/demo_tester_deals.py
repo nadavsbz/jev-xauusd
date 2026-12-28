@@ -85,6 +85,15 @@ for n, e in (("demo", e_d), ("tester", e_t)):
     print(f"C1+I2 {n}: {e.iloc[-1] - DEP:+,.2f} ({e.iloc[-1] / DEP - 1:+.2%}), max daily-marked DD {(1 - e / e.cummax()).max():.2%}")
 print("daily corr of changes:", round(e_d.diff().corr(e_t.diff()), 3))
 
+# metric 2 of the frozen protocol: net position per symbol at T0 and T1 (lots, + long / - short), demo vs tester
+print("\nnet positions (lots) at the aligned endpoints:")
+for k in MAGIC:
+    for t in (pd.Timestamp(T0), pd.Timestamp(T1)):
+        for s in sorted(set(demo[k].symbol) | set(tst[k].symbol)):
+            pos = [float((D[(D.t < t) & (D.symbol == s)].side * D[(D.t < t) & (D.symbol == s)].vol).sum()) for D in (demo[k], tst[k])]
+            same = (np.sign(round(pos[0], 6)) == np.sign(round(pos[1], 6))) and (abs(pos[0] - pos[1]) <= 0.01 + 1e-9 or abs(pos[0] - pos[1]) <= 0.05 * max(abs(pos[0]), abs(pos[1])))
+            print(f"{k} {t:%d.%m %H:%M} {s}: demo {pos[0]:+.2f}  tester {pos[1]:+.2f}  {'SAME' if same else 'DIFFERENT'}")
+
 # deal matching + gap decomposition (window only)
 print("\ngap decomposition (demo minus tester, $):")
 for k in MAGIC:

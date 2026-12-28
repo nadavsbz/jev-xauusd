@@ -87,6 +87,7 @@
 - `research/bd1/cmp_live_months.json`
 - `research/bd1/lot_schedule_live.json`
 - `research/mgmt/acc1_schedule.json`
+- `docs/evidence/bd_crash_days_2026.csv`: נוסף ב-28.12 בעקבות ממצא Codex ב-PR #47. הקובץ מכיל רווח והפסד יומי בדולרים לכל חשבון חי. הוא לא היה ב-main, ולכן מספיק לא להכניס אותו.
 
 - **מגבלה:** מסמכי מחקר כמו `research_t466.md` ו-`research_t468.md` מציינים אחוזים יומיים לכל חשבון, אבל לא יתרות. הם לא ברשימה. אם נדב רוצה גם אותם בחוץ, צריך עוד סבב.
 - **שינוי נוסף לפי אפשרות א:** להחליף את הדוא"ל הפרטי ב-`docs/HANDOFF.md` (שורה 31) ובהוראות ה-commit בכתובת noreply של GitHub.
