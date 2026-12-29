@@ -1,0 +1,182 @@
+{
+ "#1": {
+  "first": "2025-09-17",
+  "last": "2026-10-26",
+  "days": 404,
+  "end_index": 16.0134,
+  "monthly": 0.2324,
+  "mdd": -0.5884,
+  "crash_events": [
+   {
+    "start": "2026-05-29",
+    "end": "2026-06-07",
+    "ret": -0.1925,
+    "recorded_pct": -9.7
+   },
+   {
+    "start": "2026-06-24",
+    "end": "2026-07-01",
+    "ret": -0.1464,
+    "recorded_pct": -11.6
+   }
+  ],
+  "worst_crash": -0.1925,
+  "passed": false
+ },
+ "#2": {
+  "first": "2026-04-07",
+  "last": "2026-10-26",
+  "days": 202,
+  "end_index": 1.1146,
+  "monthly": 0.0165,
+  "mdd": -0.4601,
+  "crash_events": [
+   {
+    "start": "2026-04-30",
+    "end": "2026-05-08",
+    "ret": -0.1753,
+    "recorded_pct": -21.7
+   },
+   {
+    "start": "2026-05-24",
+    "end": "2026-05-26",
+    "ret": -0.1562,
+    "recorded_pct": -13.6
+   },
+   {
+    "start": "2026-05-26",
+    "end": "2026-06-01",
+    "ret": -0.1922,
+    "recorded_pct": -17.0
+   },
+   {
+    "start": "2026-06-24",
+    "end": "2026-07-01",
+    "ret": -0.1012,
+    "recorded_pct": -19.2
+   }
+  ],
+  "worst_crash": -0.1922,
+  "passed": false
+ },
+ "#3": {
+  "first": "2026-02-27",
+  "last": "2026-10-26",
+  "days": 241,
+  "end_index": 1.2655,
+  "monthly": 0.0302,
+  "mdd": -0.5037,
+  "crash_events": [
+   {
+    "start": "2026-04-16",
+    "end": "2026-04-21",
+    "ret": -0.1437,
+    "recorded_pct": -15.3
+   },
+   {
+    "start": "2026-04-21",
+    "end": "2026-04-24",
+    "ret": -0.3436,
+    "recorded_pct": -18.9
+   },
+   {
+    "start": "2026-04-24",
+    "end": "2026-04-30",
+    "ret": -0.15,
+    "recorded_pct": -15.5
+   },
+   {
+    "start": "2026-05-24",
+    "end": "2026-06-08",
+    "ret": -0.1746,
+    "recorded_pct": -19.3
+   }
+  ],
+  "worst_crash": -0.3436,
+  "passed": false
+ },
+ "#5": {
+  "first": "2026-04-14",
+  "last": "2026-10-23",
+  "days": 192,
+  "end_index": 1.3783,
+  "monthly": 0.0522,
+  "mdd": -0.4532,
+  "crash_events": [
+   {
+    "start": "2026-04-15",
+    "end": "2026-04-30",
+    "ret": -0.1183,
+    "recorded_pct": -16.3
+   }
+  ],
+  "worst_crash": -0.1183,
+  "passed": false
+ },
+ "#6": {
+  "first": "2026-04-15",
+  "last": "2026-10-23",
+  "days": 191,
+  "end_index": 1.9866,
+  "monthly": 0.1156,
+  "mdd": -0.2845,
+  "crash_events": [
+   {
+    "start": "2026-04-15",
+    "end": "2026-04-30",
+    "ret": -0.1338,
+    "recorded_pct": -15.5
+   },
+   {
+    "start": "2026-04-30",
+    "end": "2026-05-07",
+    "ret": -0.1582,
+    "recorded_pct": -45.0
+   },
+   {
+    "start": "2026-05-26",
+    "end": "2026-05-29",
+    "ret": 0.0,
+    "recorded_pct": -24.6
+   },
+   {
+    "start": "2026-05-29",
+    "end": "2026-06-08",
+    "ret": -0.2009,
+    "recorded_pct": -12.7
+   },
+   {
+    "start": "2026-06-08",
+    "end": "2026-06-24",
+    "ret": -0.1231,
+    "recorded_pct": -12.3
+   }
+  ],
+  "worst_crash": -0.2009,
+  "passed": false
+ },
+ "#8": {
+  "first": "2025-09-29",
+  "last": "2026-10-26",
+  "days": 392,
+  "end_index": 0.4377,
+  "monthly": -0.0621,
+  "mdd": -0.7308,
+  "crash_events": [
+   {
+    "start": "2026-05-29",
+    "end": "2026-06-08",
+    "ret": -0.2775,
+    "recorded_pct": -51.7
+   },
+   {
+    "start": "2026-06-08",
+    "end": "2026-07-01",
+    "ret": -0.1594,
+    "recorded_pct": -16.5
+   }
+  ],
+  "worst_crash": -0.2775,
+  "passed": false
+ }
+}
