@@ -10,14 +10,14 @@ import os, sys
 import numpy as np, pandas as pd
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, "research/stable")
-import r160_portfolio as rp   # runs its own descriptive report on import; we reuse D, base, rep
+import r160_portfolio as rp   # prints its correlations on import; we reuse F (full calendar), base, rep
 
 e = pd.read_csv("docs/agents/grok_data/t17_review/r160_daily_equity.csv", index_col=0, parse_dates=True)
-flip = e.in_market.diff().abs().fillna(0).reindex(rp.D.index).fillna(0)   # 1 on entry and exit days
-yrs = (rp.D.index[-1] - rp.D.index[0]).days / 365.25
+flip = e.in_market.diff().abs().fillna(0).reindex(rp.F.index).fillna(0)   # 1 on entry and exit days
+yrs = (rp.F.index[-1] - rp.F.index[0]).days / 365.25
 print(f"\n=== cost sensitivity: {int(flip.sum())} entry+exit days over {yrs:.1f}y ({flip.sum() / yrs:.1f}/yr)")
 for c in (5, 15, 30, 50):
-    r = rp.D.r160 - flip * (c - 5) / 1e4
+    r = rp.F.r160 - flip * (c - 5) / 1e4
     print(f"--- all-in {c} bp per side")
     for a, b, tag in (("2020", "2026-10-30", "2020-10.2026"), ("2022", "2026-10-30", "holdout 2022+")):
         rp.rep(r, f"R160 {tag}", a, b)
