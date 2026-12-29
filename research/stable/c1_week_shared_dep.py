@@ -52,7 +52,7 @@ print(f"shared demo equity at {t0:%d.%m %H:%M}: balance {bal:,.2f} floating {flo
 if "--dry" in sys.argv:
     sys.exit(0)
 
-q = [dict(name="Robo ECN demo", period="H1", deposit=dep, leverage=100, model=4, overrides={}, symbol="BTCUSD",
+q = [dict(name="Robo ECN demo", period="H1", deposit=int(round(dep)), leverage=100, model=4, overrides={}, symbol="BTCUSD",
           base_set="c1_ecn_x15.set", expert="Jev\\CryptoTrend_C1.ex5", report=f"c1wkS_{t:%Y%m%d}",
           to=t.strftime("%Y.%m.%d"), **{"from": "2026.11.01"}) for t in T]
 qf = f"research/stable/q_c1wkS_{T[0]:%Y%m%d}_{T[1]:%Y%m%d}.json"

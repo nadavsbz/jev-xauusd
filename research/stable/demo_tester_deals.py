@@ -115,11 +115,13 @@ if "--detail" in sys.argv:
     for k in MAGIC:
         A = demo[k][(demo[k].t >= T0) & (demo[k].t < T1)].copy(); B = tst[k][(tst[k].t >= T0) & (tst[k].t < T1)].copy()
         A["src"], B["src"] = "demo", "tester"
+        if A.empty and B.empty:
+            print(f"\n{k}: no deals in the window on either side"); continue
         X = pd.concat([A, B]).sort_values("t")
         X["d"] = X.t.dt.date
         g = X.groupby(["d", "src"]).agg(n=("t", "size"), vol=("vol", "sum"), pnl=("profit", "sum")).unstack("src")
         g.columns = [f"{a}_{b}" for a, b in g.columns]
-        g = g.fillna(0)
+        g = g.reindex(columns=[f"{a}_{b}" for a in ("n", "vol", "pnl") for b in ("demo", "tester")]).fillna(0)
         bad = g[(g.n_demo != g.n_tester) | ((g.vol_demo - g.vol_tester).abs() > 1e-6)]
         print(f"\n{k}: days where deal count or volume differ ({len(bad)} of {len(g)}):")
         print(bad.round(2).to_string())

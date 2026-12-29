@@ -1,0 +1,30 @@
+[
+ {
+  "name": "Robo ECN demo",
+  "period": "H1",
+  "deposit": 40000,
+  "leverage": 100,
+  "model": 4,
+  "overrides": {},
+  "symbol": "BTCUSD",
+  "base_set": "c1_ecn_x15.set",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "c1wk_20261223",
+  "to": "2026.12.23",
+  "from": "2026.11.01"
+ },
+ {
+  "name": "Robo ECN demo",
+  "period": "H1",
+  "deposit": 40000,
+  "leverage": 100,
+  "model": 4,
+  "overrides": {},
+  "symbol": "BTCUSD",
+  "base_set": "c1_ecn_x15.set",
+  "expert": "Jev\\CryptoTrend_C1.ex5",
+  "report": "c1wk_20261230",
+  "to": "2026.12.30",
+  "from": "2026.11.01"
+ }
+]
