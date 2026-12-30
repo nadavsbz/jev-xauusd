@@ -43,6 +43,7 @@ struct Slot
    long     fillMsc, placeMsc;
    bool     placed, filled, armed, done;
    bool     otherDone;       // opposite side of a filled straddle settled (deleted, or its fill closed and logged)
+   bool     timeCloseSent;   // this EA sent the T+CloseSec close request (Codex #46, round 3)
 };
 
 CTrade tr;
@@ -151,6 +152,21 @@ void ClosedInfo(ulong posId, double &px, long &msc, double &profit)
    }
 }
 
+// exit reason from the actual exit deal, not from the time the disappearance was noticed (Codex #46, round 3)
+string ExitReason(ulong posId, bool timeCloseSent)
+{
+   if(!HistorySelectByPosition(posId)) return timeCloseSent ? "time" : "closed_other";
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+   {
+      ulong d = HistoryDealGetTicket(i);
+      if(HistoryDealGetInteger(d, DEAL_ENTRY) != DEAL_ENTRY_OUT) continue;
+      long r = HistoryDealGetInteger(d, DEAL_REASON);
+      if(r == DEAL_REASON_SL || r == DEAL_REASON_TP || r == DEAL_REASON_SO) return "closed_sl_tp";
+      return timeCloseSent ? "time" : "closed_other";
+   }
+   return timeCloseSent ? "time" : "closed_other";
+}
+
 bool EverFilled(ulong tk) { return tk > 0 && HistorySelectByPosition(tk) && HistoryDealsTotal() > 0; }
 
 // entry price / time of a position from its deals
@@ -256,19 +272,20 @@ void Manage(int n)
    {
       if(!otherClear) return;
       double px; long msc; double pr; ClosedInfo(slots[n].pos, px, msc, pr);
-      slots[n].done = true; Log(slots[n], now >= slots[n].T + CloseSec ? "time" : "closed_sl_tp", px, msc, pr); return;
+      slots[n].done = true; Log(slots[n], ExitReason(slots[n].pos, slots[n].timeCloseSent), px, msc, pr); return;
    }
    if(now >= slots[n].T + CloseSec)
    {
       // mark done only when the position is really gone; a rejected or partial close is retried next tick (Codex #46)
       if(PositionSelectByTicket(slots[n].pos))
       {
+         slots[n].timeCloseSent = true;
          if(!tr.PositionClose(slots[n].pos)) PrintFormat("%s time close failed %d %s, retrying", s, tr.ResultRetcode(), tr.ResultRetcodeDescription());
          if(PositionSelectByTicket(slots[n].pos)) return;
       }
       if(!otherClear) return;
       double px; long msc; double pr; ClosedInfo(slots[n].pos, px, msc, pr);
-      slots[n].done = true; Log(slots[n], "time", px, msc, pr); return;
+      slots[n].done = true; Log(slots[n], ExitReason(slots[n].pos, slots[n].timeCloseSent), px, msc, pr); return;
    }
    MqlTick t; if(!SymbolInfoTick(s, t)) return;
    double px = slots[n].dir > 0 ? t.bid : t.ask, e = slots[n].fill;
