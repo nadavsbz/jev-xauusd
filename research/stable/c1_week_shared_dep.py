@@ -69,6 +69,6 @@ res = {}
 for l in open("research/stable/c1wkS_results.jsonl", encoding="utf-8"):
     r = json.loads(l); res[r["report"]] = r
 tst = {t: res[f"{W}_{t:%Y%m%d}"]["net"] for t in T}
-print(f"DESCRIPTIVE tester C1, deposit {dep:,.2f}: window {T[0]:%d.%m}-{T[1]:%d.%m} {tst[T[1]] - tst[T[0]]:+,.2f}")
+print(f"tester C1 (v2: decisive for windows from 6.1.2027), deposit {dep:,.2f}: window {T[0]:%d.%m}-{T[1]:%d.%m} {tst[T[1]] - tst[T[0]]:+,.2f}")
 print(f"window deals: py -3.12 research/stable/demo_tester_deals.py {W}_{T[1]:%Y%m%d} "
       f"<i2_report> {T[0]:%Y.%m.%d} {T[1]:%Y.%m.%d} --detail")
