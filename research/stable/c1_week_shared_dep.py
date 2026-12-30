@@ -52,8 +52,9 @@ print(f"shared demo equity at {t0:%d.%m %H:%M}: balance {bal:,.2f} floating {flo
 if "--dry" in sys.argv:
     sys.exit(0)
 
+W = f"c1wkS_{T[0]:%Y%m%d}_{T[1]:%Y%m%d}"   # window in the report name: consecutive windows share an endpoint (Codex P2, PR #51)
 q = [dict(name="Robo ECN demo", period="H1", deposit=int(round(dep)), leverage=100, model=4, overrides={}, symbol="BTCUSD",
-          base_set="c1_ecn_x15.set", expert="Jev\\CryptoTrend_C1.ex5", report=f"c1wkS_{t:%Y%m%d}",
+          base_set="c1_ecn_x15.set", expert="Jev\\CryptoTrend_C1.ex5", report=f"{W}_{t:%Y%m%d}",
           to=t.strftime("%Y.%m.%d"), **{"from": "2026.11.01"}) for t in T]
 qf = f"research/stable/q_c1wkS_{T[0]:%Y%m%d}_{T[1]:%Y%m%d}.json"
 json.dump(q, open(qf, "w"), indent=1)
@@ -61,7 +62,7 @@ subprocess.run([sys.executable, "tools/run_queue.py", qf, "research/stable/c1wkS
 res = {}
 for l in open("research/stable/c1wkS_results.jsonl", encoding="utf-8"):
     r = json.loads(l); res[r["report"]] = r
-tst = {t: res[f"c1wkS_{t:%Y%m%d}"]["net"] for t in T}
+tst = {t: res[f"{W}_{t:%Y%m%d}"]["net"] for t in T}
 print(f"DESCRIPTIVE tester C1, deposit {dep:,.2f}: window {T[0]:%d.%m}-{T[1]:%d.%m} {tst[T[1]] - tst[T[0]]:+,.2f}")
-print(f"window deals: py -3.12 research/stable/demo_tester_deals.py c1wkS_{T[1]:%Y%m%d} "
+print(f"window deals: py -3.12 research/stable/demo_tester_deals.py {W}_{T[1]:%Y%m%d} "
       f"<i2_report> {T[0]:%Y.%m.%d} {T[1]:%Y.%m.%d} --detail")
