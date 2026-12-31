@@ -16,8 +16,9 @@ from zoneinfo import ZoneInfo
 START = "2026-12-31"            # first signal close counted (prereg)
 COST = 0.0005                   # 5 bp per side, per unit of position change
 OUT = "data/derived/lv1/lv1_ledger.csv"
-COLS = ["date", "vix", "vix3m", "ratio", "S", "vixy_adj", "pos", "ret_gross", "cost", "ret_net", "fetched_utc"]
+COLS = ["date", "vix", "vix3m", "ratio", "S", "vixy_adj", "vixy_close", "pos", "ret_gross", "cost", "ret_net", "fetched_utc"]
 NY = ZoneInfo("America/New_York")
+RAW = {}
 
 
 def fetch(sym):
@@ -32,6 +33,8 @@ def fetch(sym):
         v = a if sym == "VIXY" else c
         if v is not None:
             out[d] = float(v)
+        if sym == "VIXY" and c is not None:
+            RAW[d] = float(c)  # unadjusted close, record only (reverse-split audit)
     return out
 
 
@@ -86,6 +89,7 @@ def main():
         cost = COST * abs(pos - prev_pos)
         rows.append({"date": d, "vix": "" if a is None else f"{a:.4f}", "vix3m": "" if b is None else f"{b:.4f}",
                      "ratio": "" if ratio is None else f"{ratio:.5f}", "S": S, "vixy_adj": "" if px is None else f"{px:.6f}",
+                     "vixy_close": f"{RAW[d]:.6f}" if d in RAW else "",
                      "pos": pos, "ret_gross": f"{gross:.6f}", "cost": f"{cost:.6f}", "ret_net": f"{gross - cost:.6f}",
                      "fetched_utc": stamp})
         if S == "":
