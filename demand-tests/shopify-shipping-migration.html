@@ -41,20 +41,21 @@ small{color:#93a4d8}.steps{display:grid;grid-template-columns:repeat(auto-fit,mi
 <label>Work email <input id="email" type="email" placeholder="you@company.com"></label>
 <label>Would you pay $12/mo? <select id="pay"><option>Yes</option><option>Maybe</option><option>No</option></select></label>
 <button onclick="join()">Join waitlist</button><p id="ok"></p>
-<small>Demand test: no product yet, no payment, no spam. Submitting opens your email app to send your details privately to support@paperlatch.com — nothing is posted publicly.</small></section>
+<small>Demand test: no product yet, no payment, no spam. Submitting opens your email app to send privately to Paperlatch — nothing is posted publicly, no account needed. No email app? Email <a href="mailto:support@paperlatch.com?subject=Waitlist%3A%20shopify-shipping-migration">support@paperlatch.com</a> with subject "Waitlist: shopify-shipping-migration" plus your business and would-pay answer.</small></section>
 </main><script>
 const PER=5,UNIT='orders';
 function calc(){let n=+document.getElementById('n').value||0,m=+document.getElementById('m').value||0;
 document.getElementById('out').textContent='≈ '+(n*m*PER).toLocaleString()+' in illustrative exposure over '+m+' months ('+(n*m).toLocaleString()+' '+UNIT+'). Acting before the deadline avoids the scramble.'}
 const TEST='shopify-shipping-migration';
-const FORM_ENDPOINT=''; // set to private Formspree/Web3Forms endpoint for support@paperlatch.com when account access is granted
+const FORMSPREE_ENDPOINT=''; // TODO: insert public Formspree endpoint from Claude (https://formspree.io/f/...) — one-line swap, no secrets
 async function join(){let s=document.getElementById('store').value.trim(),em=document.getElementById('email').value.trim(),pay=document.getElementById('pay').value;
 if(!s||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById('ok').textContent='Please add your business and a valid email.';return}
 let payload={test:TEST,business:s,email:em,would_pay:pay,at:new Date().toISOString()};
-if(FORM_ENDPOINT){try{let r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw 0;document.getElementById('ok').textContent='Thanks — you are on the private waitlist.';return}catch(e){}}
+if(FORMSPREE_ENDPOINT){try{payload._subject='Paperlatch demand test: '+payload.test;payload._replyto=em;let r=await fetch(FORMSPREE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw 0;document.getElementById('ok').textContent='Thanks — you are on the private waitlist.';return}catch(e){}}
 let subject=encodeURIComponent('Waitlist: '+TEST+' — '+s);
 let body=encodeURIComponent('Business: '+s+'\nEmail: '+em+'\nWould pay: '+pay+'\nTest: '+TEST);
-document.getElementById('ok').textContent='Opening your email app to send this privately to Paperlatch — please press Send.';
+try{await navigator.clipboard.writeText('Waitlist: '+TEST+'\nBusiness: '+s+'\nEmail: '+em+'\nWould pay: '+pay)}catch(e){}
+document.getElementById('ok').textContent='Opening your email app to send this privately to Paperlatch — please press Send. If nothing opens, paste the copied text into an email to support@paperlatch.com.';
 location.href='mailto:support@paperlatch.com?subject='+subject+'&body='+body;}
 
 calc();
